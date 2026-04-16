@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Japan Day Planner App</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #fdf2f8, #eff6ff);
+      color: #1f2937;
+    }
+    .app-shell {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    .app-card {
+      background: rgba(255,255,255,0.95);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.12);
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 2rem;
+    }
+    .sub {
+      color: #4b5563;
+      line-height: 1.7;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 24px 0;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 8px;
+    }
+    select, button {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #d1d5db;
+      font-size: 1rem;
+    }
+    button {
+      background: #111827;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 30px;
+    }
+    button:hover {
+      opacity: 0.92;
+    }
+    .result {
+      margin-top: 24px;
+      background: #f9fafb;
+      border-radius: 18px;
+      padding: 22px;
+      border: 1px solid #e5e7eb;
+      min-height: 140px;
+    }
+    .route-item {
+      padding: 10px 0;
+      border-bottom: 1px dashed #d1d5db;
+    }
+    .route-item:last-child {
+      border-bottom: none;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #111827;
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      padding: 10px 14px;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="app-card">
+      <h1>Japan Day Planner</h1>
+      <p class="sub">This small web app helps generate a simple themed day plan in Japan. Choose a city vibe and travel style, then build a sample itinerary.</p>
+
+      <div class="controls">
+        <div>
+          <label for="city">Choose a city</label>
+          <select id="city">
+            <option value="Tokyo">Tokyo</option>
+            <option value="Kyoto">Kyoto</option>
+            <option value="Osaka">Osaka</option>
+            <option value="Fuji Area">Fuji Area</option>
+          </select>
+        </div>
+        <div>
+          <label for="style">Choose a style</label>
+          <select id="style">
+            <option value="culture">Culture & History</option>
+            <option value="food">Food Adventure</option>
+            <option value="scenery">Scenic Relaxation</option>
+            <option value="shopping">Shopping & City Walk</option>
+          </select>
+        </div>
+        <div>
+          <button id="buildPlan">Generate Plan</button>
+        </div>
+      </div>
+
+      <div class="result" id="result">
+        <strong>Your itinerary will appear here.</strong>
+      </div>
+
+      <div class="nav-links">
+        <a href="scratch.html">Back to Scratch Page</a>
+        <a href="index.html">Professional Home</a>
+        <a href="career.html">Career Page</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const plans = {
+      Tokyo: {
+        culture: [
+          'Morning: Visit Meiji Shrine and enjoy a quiet walk through the forested grounds.',
+          'Afternoon: Explore a museum or historic district such as Asakusa.',
+          'Evening: Watch the city lights come alive from a scenic observation point.'
+        ],
+        food: [
+          'Morning: Start with a convenience store breakfast and fresh bakery stop.',
+          'Afternoon: Try ramen, sushi, or curry in a busy local neighborhood.',
+          'Evening: End with dessert and a relaxed café visit in Shibuya or Shinjuku.'
+        ],
+        scenery: [
+          'Morning: Walk through Shinjuku Gyoen or another urban garden.',
+          'Afternoon: Take a river or bay area stroll and enjoy slower sightseeing.',
+          'Evening: Relax with a calm night walk through illuminated streets.'
+        ],
+        shopping: [
+          'Morning: Browse stylish shops in Harajuku or Omotesando.',
+          'Afternoon: Hunt for stationery, fashion, or souvenirs in central districts.',
+          'Evening: Explore multi-floor department stores and themed shops.'
+        ]
+      },
+      Kyoto: {
+        culture: [
+          'Morning: Visit a temple complex and enjoy the traditional architecture.',
+          'Afternoon: Walk through historic streets and sample local sweets.',
+          'Evening: Watch the sunset near a scenic shrine or quiet garden.'
+        ],
+        food: [
+          'Morning: Start with matcha and a light traditional breakfast.',
+          'Afternoon: Enjoy tofu, noodles, or kaiseki-inspired lunch choices.',
+          'Evening: Explore a cozy street filled with small specialty restaurants.'
+        ],
+        scenery: [
+          'Morning: Spend time in a bamboo grove or riverside path.',
+          'Afternoon: Visit a garden with seasonal flowers or autumn color.',
+          'Evening: Slow down with a lantern-lit neighborhood stroll.'
+        ],
+        shopping: [
+          'Morning: Browse handcrafted goods and ceramics.',
+          'Afternoon: Visit traditional markets for snacks and gifts.',
+          'Evening: Pick up elegant souvenirs with a Kyoto design style.'
+        ]
+      },
+      Osaka: {
+        culture: [
+          'Morning: Tour Osaka Castle grounds.',
+          'Afternoon: Visit a museum or older shopping arcade.',
+          'Evening: See the city energy around Dotonbori.'
+        ],
+        food: [
+          'Morning: Start with a simple café breakfast.',
+          'Afternoon: Try takoyaki or okonomiyaki from a popular local spot.',
+          'Evening: Enjoy street food and vibrant night views.'
+        ],
+        scenery: [
+          'Morning: Walk through a large park or riverside route.',
+          'Afternoon: Rest in a calm garden area.',
+          'Evening: Take in neon reflections on the water.'
+        ],
+        shopping: [
+          'Morning: Explore local fashion streets.',
+          'Afternoon: Visit large shopping centers and arcades.',
+          'Evening: Finish with souvenir browsing in lively downtown areas.'
+        ]
+      },
+      'Fuji Area': {
+        culture: [
+          'Morning: Visit a shrine with a mountain view.',
+          'Afternoon: Learn about regional history and local traditions.',
+          'Evening: Enjoy a quiet town atmosphere near the lake.'
+        ],
+        food: [
+          'Morning: Warm up with tea and a local bakery stop.',
+          'Afternoon: Try regional noodles or seasonal dishes.',
+          'Evening: Relax with comfort food and a scenic view.'
+        ],
+        scenery: [
+          'Morning: Photograph Mount Fuji from a famous viewpoint.',
+          'Afternoon: Spend time by the lake or on an easy walking trail.',
+          'Evening: Watch the sky change colors around the mountain.'
+        ],
+        shopping: [
+          'Morning: Browse small local craft or souvenir stores.',
+          'Afternoon: Shop for Fuji-themed gifts and snacks.',
+          'Evening: End with a peaceful town center walk.'
+        ]
+      }
+    };
+
+    document.getElementById('buildPlan').addEventListener('click', function () {
+      const city = document.getElementById('city').value;
+      const style = document.getElementById('style').value;
+      const selected = plans[city][style];
+      const result = document.getElementById('result');
+
+      result.innerHTML = `<h2>${city} — ${document.getElementById('style').selectedOptions[0].text}</h2>` +
+        selected.map(item => `<div class="route-item">${item}</div>`).join('') +
+        `<p><strong>Tip:</strong> Use this plan as inspiration and customize it based on weather, energy, and your own interests.</p>`;
+    });
+  </script>
+</body>
+</html>

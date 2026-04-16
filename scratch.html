@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Japan Inspiration Scratch Page</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="scratch-body">
+  <div class="scratch-wrapper">
+    <div class="scratch-hero">
+      <h1 id="top">Japan Inspiration Page</h1>
+      <p>This page was built from scratch with custom HTML and CSS. It highlights places, culture, visuals, and interactive content that inspire me.</p>
+      <div class="scratch-nav">
+        <a href="index.html">Professional Home</a>
+        <a href="career.html">Career Page</a>
+        <a href="app.html">Web App</a>
+        <a href="#tableau-section">Jump to Tableau</a>
+      </div>
+    </div>
+
+    <div class="scratch-grid">
+      <div class="content-box intro-box">
+        <h2>Why Japan?</h2>
+        <p>I am fascinated by Japan because it brings together modern city energy, strong traditions, beautiful landscapes, and thoughtful design. It is a place where everyday details often feel artistic and intentional.</p>
+      </div>
+
+      <div class="content-box list-box">
+        <h2>Travel Goals</h2>
+        <ol>
+          <li>Explore major regions
+            <ul>
+              <li>Tokyo for city life and design</li>
+              <li>Kyoto for temples and history</li>
+              <li>Mount Fuji area for scenery</li>
+            </ul>
+          </li>
+          <li>Try regional foods</li>
+          <li>Visit cultural landmarks</li>
+        </ol>
+      </div>
+
+      <div class="content-box image-box">
+        <h2>Featured Photo</h2>
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mt%20Fuji.jpg" alt="Mount Fuji scenic view" class="scratch-image">
+        <p class="caption">Mount Fuji is one of the most iconic landscapes in Japan.</p>
+      </div>
+    </div>
+
+    <div class="content-box gallery-box">
+      <h2>Japan Gallery</h2>
+      <div class="gallery-grid">
+        <div>
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Shinjuku%20night%20skyline.jpg" alt="Night skyline in Shinjuku, Tokyo" class="scratch-image">
+          <p class="caption">Tokyo at night</p>
+        </div>
+        <div>
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cherry%20blossoms%20at%20Toji%20Temple%2C%20Kyoto.jpg" alt="Cherry blossoms at Toji Temple in Kyoto" class="scratch-image">
+          <p class="caption">Kyoto cherry blossoms</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-box video-box">
+      <h2>Embedded YouTube Video</h2>
+      <div class="video-frame">
+        <iframe src="https://www.youtube.com/embed/DcwfCyFg0VQ" title="Japan travel video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <div id="tableau-section" class="content-box tableau-box">
+      <h2>Interactive Tableau Visualization</h2>
+      <p>This live Tableau view explores international tourism trends.</p>
+      <div class='tableauPlaceholder' id='viz1713220000012' style='position: relative'>
+        <noscript><a href='#'><img alt='International Tourism Dashboard ' src='https://public.tableau.com/static/images/Wo/WorldwideInternationalTourism/WorldwideInternationalTourism/1_rss.png' style='border: none' /></a></noscript>
+        <object class='tableauViz' style='display:none;'>
+          <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
+          <param name='embed_code_version' value='3' />
+          <param name='site_root' value='' />
+          <param name='name' value='WorldwideInternationalTourism/WorldwideInternationalTourism' />
+          <param name='tabs' value='no' />
+          <param name='toolbar' value='yes' />
+          <param name='showVizHome' value='no' />
+        </object>
+      </div>
+    </div>
+
+    <div class="content-box anchor-box">
+      <h2>On-Page Anchor</h2>
+      <p>Use this link to quickly return to the top of the page.</p>
+      <a href="#top" class="back-top">Back to top</a>
+    </div>
+  </div>
+
+  <script type='text/javascript'>
+    var divElement = document.getElementById('viz1713220000012');
+    var vizElement = divElement.getElementsByTagName('object')[0];
+    vizElement.style.width='100%';
+    vizElement.style.height='800px';
+    var scriptElement = document.createElement('script');
+    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+    vizElement.parentNode.insertBefore(scriptElement, vizElement);
+  </script>
+</body>
+</html>
